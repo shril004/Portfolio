@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shrilakshmi Sathyaseelan</title>
+<meta name="description" content="Personal portfolio website of a digital marketer. One page with selected work (posts, carousels, copywriting, website content), a Meta Ads case study, focus areas, experience and contact details. Clean minimal layout with image slots. Similar to a content creator or social media marketing portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single-column editorial page, wide work grid, generous white space, black and white palette */
+:root{
+  --bg:#FFFFFF; --surface:#F5F5F5; --ink:#0A0A0A; --muted:#5E5E5E;
+  --line:#E3E3E3; --accent:#0A0A0A; --tint:#EEEEEE; --on-accent:#FFFFFF;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0A0A; --surface:#161616; --ink:#F5F5F5; --muted:#A0A0A0;
+    --line:#2A2A2A; --accent:#F5F5F5; --tint:#1A1A1A; --on-accent:#0A0A0A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0A0A; --surface:#161616; --ink:#F5F5F5; --muted:#A0A0A0;
+  --line:#2A2A2A; --accent:#F5F5F5; --tint:#1A1A1A; --on-accent:#0A0A0A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--f-body); font-size:16px; line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 48px;
+}
+.wrap{max-width:1080px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); font-weight:700; line-height:1.1; margin:0; text-wrap:balance; letter-spacing:-0.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+header.top{display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:24px; flex-wrap:wrap}
+.brand{font-family:var(--f-display); font-weight:700; font-size:1.05rem; text-decoration:none}
+nav{display:flex; gap:20px; flex-wrap:wrap; font-size:.9rem}
+nav a{text-decoration:none; color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.label{font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+section{padding-block:72px; border-top:1px solid var(--line)}
+section.first{border-top:0}
+.sec-head{display:flex; flex-direction:column; gap:12px; margin-bottom:36px; max-width:640px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.sec-head p{color:var(--muted)}
+
+/* Image slots */
+.slot{
+  position:relative; display:grid; place-items:center; text-align:center; gap:4px;
+  background:var(--tint); border:1.5px dashed var(--accent); border-radius:14px;
+  color:var(--accent); font-size:.82rem; padding:16px; min-width:0; max-width:100%;
+}
+.slot strong{display:block; font-size:.9rem}
+.slot span{color:var(--muted); font-size:.78rem}
+.slot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:12px}
+
+/* Hero */
+.hero{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:center; padding-block:40px 72px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem); margin-block:16px 20px}
+.hero p.lead{font-size:1.15rem; color:var(--muted); max-width:34ch}
+.hero .tag{display:inline-block; margin-top:20px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; font-size:.85rem; color:var(--muted); background:var(--surface)}
+.btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+.btn{display:inline-block; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.92rem; border:1.5px solid var(--ink); cursor:pointer; font-family:inherit; background:transparent; color:var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.hero .slot{aspect-ratio:4/5; max-width:380px; justify-self:end; width:100%}
+.hero .portrait{display:block; width:100%; max-width:380px; height:auto; justify-self:end; aspect-ratio:4/5; object-fit:cover; border-radius:14px}
+
+/* Work */
+.filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px}
+.chip{padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font:500 .85rem var(--f-body); cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+.work{display:flex; flex-direction:column; gap:12px; min-width:0}
+.work .slot{aspect-ratio:1/1}
+.work.wide{grid-column:span 2}
+.work.wide .slot{aspect-ratio:2/1}
+.work h3{font-size:1.05rem; letter-spacing:-0.01em}
+.work .meta{font-size:.82rem; color:var(--muted)}
+.work p.idea{font-size:.92rem; color:var(--muted)}
+
+.strip{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:14px}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 calc((100% - 12px) / 2); width:calc((100% - 12px) / 2); height:auto; aspect-ratio:1/1; object-fit:cover; scroll-snap-align:start; border-radius:14px; border:1px solid var(--line)}
+.car-nav{display:flex; align-items:center; gap:8px; margin-top:12px}
+.hint{color:var(--muted); font-size:.82rem; margin-left:4px}
+.shot{aspect-ratio:3/4; border-radius:14px; overflow:hidden; background:var(--tint)}
+.shot img{width:100%; height:100%; object-fit:cover; display:block}
+.copycard{background:var(--tint); border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:14px; min-width:0}
+.copycard p{color:var(--ink); font-size:.95rem}
+.copycard .label{color:var(--muted)}
+.copycard .big{font-family:var(--f-display); font-size:1.5rem; font-weight:700; line-height:1.2; letter-spacing:-0.02em}
+.copycard summary{cursor:pointer; font-weight:600; font-size:.9rem}
+.copycard details p{margin-top:12px}
+.reelcard{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:center; background:var(--tint); border-radius:14px; padding:20px}
+.reelcard img{width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:10px; display:block}
+.reelcard .label{color:var(--muted); margin-bottom:6px}
+.reelcard p:not(.label){font-size:.92rem; color:var(--muted)}
+
+.copycard h4{font-family:var(--f-display); font-size:1.02rem; line-height:1.3; margin:18px 0 0; letter-spacing:-0.01em}
+.copycard details p.q{font-style:italic}
+
+/* About */
+.about{display:block}
+.about .slot{aspect-ratio:1/1}
+.about .copy{display:flex; flex-direction:column; gap:16px; max-width:56ch}
+.about h2{font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:4px}
+
+/* Focus */
+.focus{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+.focus .col{display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:2px solid var(--ink)}
+.focus .col.now{border-top-color:var(--accent)}
+.focus h3{font-size:1.15rem}
+.focus ul{margin:0; padding-left:18px; color:var(--muted)}
+.tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:32px}
+.tools span{padding:6px 14px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:.85rem}
+
+/* Case study */
+.case{display:grid; grid-template-columns:1fr 1fr; gap:48px}
+.case .body{display:flex; flex-direction:column; gap:28px; min-width:0}
+.case h3{font-size:1rem; font-family:var(--f-body); letter-spacing:0; margin-bottom:6px}
+.case ul{margin:0; padding-left:18px}
+.case li{margin-bottom:4px}
+.result{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:20px 24px; background:var(--surface); border:1px solid var(--line); border-radius:14px}
+.result .big{font-family:var(--f-display); font-weight:700; font-size:2.2rem; letter-spacing:-0.02em; color:var(--accent); font-variant-numeric:tabular-nums}
+.result .sm{color:var(--muted); font-size:.9rem}
+.case .visuals{display:flex; flex-direction:column; gap:20px; min-width:0}
+.process{background:var(--tint); border-radius:14px; padding:28px}
+.process .label{color:var(--muted); margin-bottom:8px}
+.process ol{list-style:none; margin:0; padding:0}
+.process li{display:grid; grid-template-columns:56px minmax(0,1fr); gap:16px; padding-block:18px; border-top:1px solid var(--line)}
+.process li:first-child{border-top:0}
+.process .n{font-family:var(--f-display); font-weight:700; font-size:2.4rem; line-height:1; letter-spacing:-0.03em; font-variant-numeric:tabular-nums}
+.process h4{font-family:var(--f-display); font-size:1.15rem; margin:0 0 4px; letter-spacing:-0.01em}
+.process li p{color:var(--muted); font-size:.92rem}
+.results{background:var(--ink); color:var(--bg); border-radius:14px; padding:32px 28px; display:flex; flex-direction:column; gap:14px}
+.results .label{color:var(--bg); opacity:.65}
+.results .nums{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap}
+.results .num{font-family:var(--f-display); font-weight:700; font-size:clamp(4rem,12vw,6.5rem); line-height:.95; letter-spacing:-0.04em; font-variant-numeric:tabular-nums}
+.results .arrow{font-size:2.4rem; opacity:.65}
+.results .caps{display:flex; justify-content:space-between; gap:16px; font-size:.9rem; opacity:.8}
+.results .foot{font-size:.82rem; opacity:.65; padding-top:14px; border-top:1px solid currentColor; border-top-color:color-mix(in srgb, var(--bg) 25%, transparent)}
+
+/* Experience */
+.exp{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; max-width:760px}
+.exp .role{display:flex; flex-direction:column; gap:6px; max-width:52ch}
+.exp h3{font-size:1.3rem}
+.exp .when{color:var(--muted); font-size:.92rem; font-variant-numeric:tabular-nums}
+
+/* Contact */
+.contact h2{font-size:clamp(2rem,5vw,3.2rem); max-width:16ch}
+.contact .rows{display:flex; flex-direction:column; gap:10px; margin-top:28px; font-size:1.05rem}
+.contact .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.contact .k{width:80px; color:var(--muted); font-size:.85rem}
+.contact .v{overflow-wrap:anywhere}
+.copy-btn{padding:4px 12px; font-size:.78rem; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; font-family:inherit}
+footer{padding-top:32px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero,.about,.case{grid-template-columns:1fr; gap:32px}
+  .hero .slot{justify-self:start; max-width:320px}
+  .hero .portrait{justify-self:start; max-width:320px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .focus{grid-template-columns:1fr}
+  section{padding-block:56px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .work.wide{grid-column:auto}
+  .work.wide .slot{aspect-ratio:1/1}
+}
+@media (max-width:520px){
+  .strip img{flex-basis:82%; width:82%}
+  .reelcard{grid-template-columns:110px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Shrilakshmi S.</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#case-study">Case study</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="first">
+      <div class="hero">
+        <div>
+          <p class="label">Digital marketing</p>
+          <h1>Hi, I'm Shrilakshmi.</h1>
+          <p class="lead">I create content and campaigns: writing, design, short videos and ads.</p>
+          <span class="tag">Currently at Even More Foods, Rasipuram</span>
+          <div class="btns">
+            <a class="btn primary" href="#work">See my work</a>
+            <a class="btn" href="#contact">Say hello</a>
+          </div>
+        </div>
+        <img class="portrait" src="img/portrait.jpg" width="760" height="950" alt="Portrait of Shrilakshmi Sathyaseelan">
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="sec-head">
+        <p class="label">Selected work</p>
+        <h2>Content I've written and designed</h2>
+        <p>Each piece starts with a goal. The line under it says what I was trying to do.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="carousel" aria-pressed="false">Carousels</button>
+        <button class="chip" data-f="reel" aria-pressed="false">Reels</button>
+        <button class="chip" data-f="copy" aria-pressed="false">Copy</button>
+        <button class="chip" data-f="website" aria-pressed="false">Website</button>
+      </div>
+      <div class="grid" id="grid">
+        <article class="work wide" data-cat="carousel">
+          <div class="carousel">
+            <div class="strip" id="strip" tabindex="0" aria-label="Our 2026, Wrapped carousel, 3 slides">
+              <img src="img/slide1.png" width="800" height="800" alt="Slide 1: Can your manufacturer really deliver? Our 2026, wrapped.">
+              <img src="img/slide2.png" width="800" height="800" alt="Slide 2: Can they handle volume? Sprouted ragi flour, our most ordered product of 2026.">
+              <img src="img/slide3.png" width="800" height="800" alt="Slide 3: Do other businesses trust them? Wheat flakes, our customers' favourite of 2026.">
+            </div>
+            <div class="car-nav">
+              <button type="button" class="chip" id="prev">Previous</button>
+              <button type="button" class="chip" id="next">Next</button>
+              <span class="hint">3 slides</span>
+            </div>
+          </div>
+          <h3>Our 2026, Wrapped</h3>
+          <p class="meta">Carousel · LinkedIn</p>
+          <p class="idea">A year-end recap in the style of Spotify Wrapped, built around the questions buyers ask a manufacturer.</p>
+        </article>
+        <article class="work" data-cat="reel">
+          <div class="shot"><img src="img/reel_idea.jpg" width="600" height="800" alt="Cover of the B2B concept reel about turning a food brand idea into a product."></div>
+          <h3>From idea to product</h3>
+          <p class="meta">Reel · Instagram</p>
+          <p class="idea">A B2B concept reel on how the company helps food entrepreneurs turn an idea into a market-ready product. I talk through the idea on camera.</p>
+        </article>
+        <article class="work wide" data-cat="copy">
+          <div class="copycard">
+            <p class="label">LinkedIn caption</p>
+            <p class="big">Back-to-back student visits, and we're loving every bit of it.</p>
+            <p>Just a few days ago, we shared how students from PGP College of Agricultural Science came to our factory and surprised us with questions about building their own food businesses.</p>
+            <details>
+              <summary>Read the full caption</summary>
+              <p>Today, it was the turn of students from Vanavarayar Institute of Agriculture. We walked them through our process, from cleaning raw millets to making flour, rava, flakes and ready-to-cook products, and spent time answering their questions about our products and how the food business works.</p>
+              <p>Every visit teaches us something too. When students ask &ldquo;why&rdquo; and &ldquo;how&rdquo;, it pushes us to explain our work more clearly, show more of what happens behind the scenes, and think about how we can make our factory a better place to learn.</p>
+              <p>Having students here regularly keeps us motivated. It reminds us that what we do every day on our floor can inspire someone to choose a future in food and agriculture. We're happy to keep our doors open for more such visits.</p>
+              <p>Thank you, Vanavarayar Institute of Agriculture, for the visit, and to our team for guiding the students with patience.</p>
+              <p>#IndustrialVisit #StudentLearning #FoodProcessing #Millets #EvenMoreFoods</p>
+            </details>
+          </div>
+          <h3>Student visit at the factory</h3>
+          <p class="meta">Copywriting · LinkedIn</p>
+          <p class="idea">A LinkedIn caption written about students visiting the factory.</p>
+        </article>
+        <article class="work" data-cat="website">
+          <div class="copycard">
+            <p class="label">Website content</p>
+            <p class="big">You Bring the Idea. We Bring It to Life.</p>
+            <p>Every great food brand starts with an idea &mdash; but ideas only become products with the right partner behind them. At Even More Foods, we specialize in turning millet-based food concepts into market-ready products, backed by rigorous manufacturing standards, scalable production, and a genuine commitment to quality at every batch.</p>
+            <p><strong>From concept to shelf. From batch one to bulk.</strong></p>
+            <details>
+              <summary>Read the About page</summary>
+              <h4>About: More Than a Manufacturer. A Partner Behind Your Brand.</h4>
+              <p>At Even More Foods, we believe every great food brand starts with an idea &mdash; but ideas alone don't reach the shelf.</p>
+              <p>Getting there takes product expertise, dependable processes, manufacturing capability, and unwavering consistency &mdash; the parts of the journey that go unseen but decide whether a brand succeeds.</p>
+              <p>We work with businesses who want to develop and manufacture food products without the cost, time, or risk of building their own manufacturing infrastructure.</p>
+              <p>As your B2B food manufacturing partner, we work behind the scenes &mdash; turning product requirements into commercially viable, market-ready food products, while you focus on what you do best: building your brand and reaching your customers.</p>
+              <p class="q">Your brand remains yours. Your vision remains yours. We bring the manufacturing expertise behind it.</p>
+            </details>
+          </div>
+          <h3>Even More Foods website</h3>
+          <p class="meta">Website content · B2B manufacturing</p>
+          <p class="idea">Homepage and About page content for a B2B food manufacturer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div class="copy">
+          <p class="label">About</p>
+          <h2>I like finding out why something works.</h2>
+          <p>I'm Shrilakshmi, a digital marketer from Sivakasi. I write content, design social creatives, edit short videos and run Meta ads.</p>
+          <p>I'm early in my career, and what I enjoy most is the thinking behind the work: researching an audience, testing ideas and learning from the results. I'm most drawn to content and social media, and I'm building my skills in campaigns and strategy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="sec-head">
+        <p class="label">Focus</p>
+        <h2>Where I am and where I'm headed</h2>
+      </div>
+      <div class="focus">
+        <div class="col now">
+          <h3>Right now</h3>
+          <ul>
+            <li>Content writing</li>
+            <li>Social media creatives</li>
+            <li>Short-form video editing</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Learning</h3>
+          <ul>
+            <li>Meta Ads (beginner level)</li>
+            <li>Research and data thinking behind campaigns</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Heading toward</h3>
+          <ul>
+            <li>Digital strategy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tools" aria-label="Tools">
+        <span>Canva</span><span>VN</span><span>InShot</span><span>Edits</span><span>Meta Business Suite</span>
+      </div>
+    </section>
+
+    <section id="case-study">
+      <div class="sec-head">
+        <p class="label">Case study</p>
+        <h2>Marketing a new return-gift range</h2>
+        <p>Even More Foods · Meta Ads</p>
+      </div>
+      <div class="case">
+        <div class="body">
+          <div>
+            <h3>Context</h3>
+            <p>Even More Foods, a food manufacturing company, launched a return-gift range for weddings, festivals and family functions. The goal was to find the right audience and turn interest into orders.</p>
+          </div>
+          <div>
+            <h3>My role</h3>
+            <p>Market research, creative and copy, Meta ad setup, audience testing and enquiry follow-ups.</p>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Researched how other return-gift brands advertise during wedding and festival season.</li>
+              <li>Ran two ad sets with the same creative to see which audience responded best, and whether the brand's existing followers were the right fit.</li>
+              <li>Put attention on the stronger ad set.</li>
+              <li>Followed up personally with every enquiry.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I took away</h3>
+            <ul>
+              <li>Market research should come before ad spend.</li>
+              <li>Testing different options in Meta Business Suite shows where the real potential is.</li>
+              <li>Follow-up matters as much as the ad itself.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="visuals">
+          <div class="reelcard">
+            <img src="img/reel_gift.jpg" width="600" height="800" alt="Cover of the return-gift reel: A gift that nourishes.">
+            <div>
+              <p class="label">The reel</p>
+              <p>The return-gift reel used for the campaign.</p>
+            </div>
+          </div>
+          <div class="process" aria-label="How the campaign ran, step by step">
+            <p class="label">How it ran</p>
+            <ol>
+              <li><span class="n">1</span><div><h4>Research</h4><p>Studied how return-gift brands advertise in wedding and festival season.</p></div></li>
+              <li><span class="n">2</span><div><h4>Test</h4><p>Two ad sets, same creative, different audiences.</p></div></li>
+              <li><span class="n">3</span><div><h4>Compare</h4><p>Checked which audience responded better.</p></div></li>
+              <li><span class="n">4</span><div><h4>Focus</h4><p>Put attention on the stronger ad set.</p></div></li>
+              <li><span class="n">5</span><div><h4>Follow up</h4><p>Replied to every enquiry personally.</p></div></li>
+              <li><span class="n">6</span><div><h4>Order</h4><p>1 confirmed order, delivered.</p></div></li>
+            </ol>
+          </div>
+          <div class="results">
+            <p class="label">Result</p>
+            <div class="nums"><span class="num">20</span><span class="arrow">→</span><span class="num">1</span></div>
+            <div class="caps"><span>Enquiries</span><span>Confirmed order</span></div>
+            <p class="foot">Even More Foods · Wedding return gifts · Meta Ads</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head">
+        <p class="label">Experience</p>
+      </div>
+      <div class="exp">
+        <div class="role">
+          <h3>Market Engineer</h3>
+          <p>Even More Foods, Rasipuram</p>
+          <p>Content creation, social media for LinkedIn and Instagram, Meta ads and website content for a food manufacturing company.</p>
+        </div>
+        <p class="when">Sep 2026 to present</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let's make something good together.</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Email</span><span class="v" id="email">shril3641@gmail.com</span><button class="copy-btn" id="copy" type="button">Copy</button></div>
+        <div class="row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/shrilakshmi-sathyaseelan/" target="_blank" rel="noopener">linkedin.com/in/shrilakshmi-sathyaseelan</a></div>
+        <div class="row"><span class="k">Phone</span><span class="v" id="phone">+91 98947 08954</span><button class="copy-btn" id="copyphone" type="button">Copy</button></div>
+        <div class="row"><span class="k">Based in</span><span class="v">Sivakasi, Tamil Nadu</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Shrilakshmi Sathyaseelan</span>
+    <span>2026</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var items = document.querySelectorAll('#grid .work');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.getAttribute('data-f');
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      items.forEach(function(it){ it.hidden = !(f === 'all' || it.getAttribute('data-cat') === f); });
+    });
+  });
+  var strip = document.getElementById('strip');
+  function go(d){
+    var first = strip.querySelector('img');
+    var step = first.getBoundingClientRect().width + 12;
+    strip.scrollBy({left: d * step, behavior: 'smooth'});
+  }
+  document.getElementById('prev').addEventListener('click', function(){ go(-1); });
+  document.getElementById('next').addEventListener('click', function(){ go(1); });
+  strip.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function(){
+    var txt = document.getElementById('email').textContent;
+    function done(ok){ btn.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1800); }
+    try {
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+      });
+    } catch(e) { done(false); }
+  });
+  var pbtn = document.getElementById('copyphone');
+  pbtn.addEventListener('click', function(){
+    var txt = document.getElementById('phone').textContent;
+    function done(ok){ pbtn.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function(){ pbtn.textContent = 'Copy'; }, 1800); }
+    try { navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); }); } catch(e){ done(false); }
+  });
+})();
+</script>
+</body>
+</html>
