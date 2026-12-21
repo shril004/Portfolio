@@ -7,22 +7,22 @@
 <meta name="description" content="Personal portfolio website of a digital marketer. One page with selected work (posts, carousels, copywriting, website content), a Meta Ads case study, focus areas, experience and contact details. Clean minimal layout with image slots. Similar to a content creator or social media marketing portfolio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: single-column editorial page, wide work grid, generous white space, black and white palette */
+/* Layout: single-column editorial page, wide work grid, generous white space, cream ground with royal blue accent */
 :root{
-  --bg:#FFFFFF; --surface:#F5F5F5; --ink:#0A0A0A; --muted:#5E5E5E;
-  --line:#E3E3E3; --accent:#0A0A0A; --tint:#EEEEEE; --on-accent:#FFFFFF;
+  --bg:#F2EBDF; --surface:#F9F5EC; --ink:#0F0F10; --muted:#575551;
+  --line:#DCD3C3; --accent:#1E46B0; --tint:#E8DFCE; --on-accent:#F2EBDF;
   --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --f-body:'Inter','Segoe UI',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A0A0A; --surface:#161616; --ink:#F5F5F5; --muted:#A0A0A0;
-    --line:#2A2A2A; --accent:#F5F5F5; --tint:#1A1A1A; --on-accent:#0A0A0A; color-scheme:dark;
+    --bg:#0F1426; --surface:#171E36; --ink:#F2EBDF; --muted:#A9A79F;
+    --line:#2A3354; --accent:#8FA8F0; --tint:#172044; --on-accent:#0F1426; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A0A0A; --surface:#161616; --ink:#F5F5F5; --muted:#A0A0A0;
-  --line:#2A2A2A; --accent:#F5F5F5; --tint:#1A1A1A; --on-accent:#0A0A0A; color-scheme:dark;
+  --bg:#0F1426; --surface:#171E36; --ink:#F2EBDF; --muted:#A9A79F;
+  --line:#2A3354; --accent:#8FA8F0; --tint:#172044; --on-accent:#0F1426; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -76,7 +76,7 @@ section.first{border-top:0}
 /* Work */
 .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px}
 .chip{padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font:500 .85rem var(--f-body); cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
 .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
 .work{display:flex; flex-direction:column; gap:12px; min-width:0}
 .work .slot{aspect-ratio:1/1}
@@ -117,6 +117,7 @@ section.first{border-top:0}
 .focus{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
 .focus .col{display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:2px solid var(--ink)}
 .focus .col.now{border-top-color:var(--accent)}
+.focus .col:nth-child(3){border-top-color:var(--accent)}
 .focus h3{font-size:1.15rem}
 .focus ul{margin:0; padding-left:18px; color:var(--muted)}
 .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:32px}
@@ -140,13 +141,13 @@ section.first{border-top:0}
 .process .n{font-family:var(--f-display); font-weight:700; font-size:2.4rem; line-height:1; letter-spacing:-0.03em; font-variant-numeric:tabular-nums}
 .process h4{font-family:var(--f-display); font-size:1.15rem; margin:0 0 4px; letter-spacing:-0.01em}
 .process li p{color:var(--muted); font-size:.92rem}
-.results{background:var(--ink); color:var(--bg); border-radius:14px; padding:32px 28px; display:flex; flex-direction:column; gap:14px}
-.results .label{color:var(--bg); opacity:.65}
+.results{background:var(--accent); color:var(--on-accent); border-radius:14px; padding:32px 28px; display:flex; flex-direction:column; gap:14px}
+.results .label{color:var(--on-accent); opacity:.75}
 .results .nums{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap}
 .results .num{font-family:var(--f-display); font-weight:700; font-size:clamp(4rem,12vw,6.5rem); line-height:.95; letter-spacing:-0.04em; font-variant-numeric:tabular-nums}
 .results .arrow{font-size:2.4rem; opacity:.65}
 .results .caps{display:flex; justify-content:space-between; gap:16px; font-size:.9rem; opacity:.8}
-.results .foot{font-size:.82rem; opacity:.65; padding-top:14px; border-top:1px solid currentColor; border-top-color:color-mix(in srgb, var(--bg) 25%, transparent)}
+.results .foot{font-size:.82rem; opacity:.65; padding-top:14px; border-top:1px solid currentColor; border-top-color:color-mix(in srgb, var(--on-accent) 30%, transparent)}
 
 /* Experience */
 .exp{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; max-width:760px}
